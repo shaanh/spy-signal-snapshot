@@ -1,8 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source": "leveraged-etf-tracker",
-  "app_commit": "c1fdab3",
-  "generated_at": "2026-12-11T16:38:03-07:00",
+  "app_commit": "8512226",
+  "generated_at": "2026-12-12T12:04:16-07:00",
   "as_of_date": "2026-12-11",
   "close_is_final": true,
   "ticker": "SPY",
@@ -55,6 +55,34 @@
       "close": 705.29,
       "sma200": 735.34,
       "distance": -0.040861
+    }
+  ],
+  "prev_week_close": 728.08,
+  "prev_week_close_date": "2026-12-04",
+  "regime_trading_days": 15,
+  "qqq_close": 640.57,
+  "qqq_flip_close": 608.45,
+  "qqq_change_since_flip": 0.05279,
+  "cash_yield_est_since_flip": 0.002301,
+  "cash_yield_assumed_annual": 0.04,
+  "rule_flips_trailing_12m": [
+    {
+      "date": "2026-03-27",
+      "to_regime": "DELEVERAGED",
+      "close": 634.09,
+      "sma200": 661.63
+    },
+    {
+      "date": "2026-04-14",
+      "to_regime": "LEVERAGED",
+      "close": 694.46,
+      "sma200": 665.17
+    },
+    {
+      "date": "2026-11-20",
+      "to_regime": "DELEVERAGED",
+      "close": 689.81,
+      "sma200": 732.76
     }
   ]
 }
