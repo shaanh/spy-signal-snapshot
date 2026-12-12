@@ -17,13 +17,16 @@ latest close is final.
 | Path | What it holds |
 |---|---|
 | `snapshot/latest.json` | The newest snapshot |
-| `snapshot/history.jsonl` | One line per `as_of_date`, oldest first, same schema. A corrected close replaces its date's line |
+| `snapshot/history.jsonl` | One line per `as_of_date`, oldest first. A corrected close replaces its date's line. Each line keeps the schema version it was published with |
 
-## Schema (`schema_version: 1`)
+## Schema (`schema_version: 2`)
+
+Version 2 (from 2026-12-12) adds the last nine fields below. Version-1 lines
+in `history.jsonl` lack them.
 
 | Field | Meaning |
 |---|---|
-| `schema_version` | `1` |
+| `schema_version` | `2` (`1` on older history lines) |
 | `source` | `"leveraged-etf-tracker"` |
 | `app_commit` | Short git SHA of the publishing app, or `null` |
 | `generated_at` | When the file was built, America/Phoenix time with offset |
@@ -46,6 +49,12 @@ latest close is final.
 | `rule_trigger_close`, `rule_trigger_sma` | The close and 200-day SMA on that day |
 | `sma200_5_sessions_ago` | The 200-day SMA five trading days before `as_of_date` |
 | `last_5_sessions` | The last five sessions, oldest first: `date`, `close`, that day's `sma200`, `distance` |
+| `prev_week_close`, `prev_week_close_date` | SPY's close on the last trading day of the previous calendar week |
+| `regime_trading_days` | Trading days in the rule's current regime, `rule_regime_since` and `as_of_date` both counted |
+| `qqq_close`, `qqq_flip_close`, `qqq_change_since_flip` | QQQ's close on `as_of_date` and on `rule_regime_since`, and the change between them. `null` when either close is missing or a price check disagreed with the newest one |
+| `cash_yield_est_since_flip` | An **estimated** yield on cash since `rule_regime_since`: `cash_yield_assumed_annual` × calendar days ÷ 365. `null` while the regime is `LEVERAGED` |
+| `cash_yield_assumed_annual` | The assumed annual cash yield behind that estimate. A fixed setting, not a measured yield |
+| `rule_flips_trailing_12m` | Every regime change of the rule in the 365 days before `as_of_date`, oldest first: `date`, `to_regime`, and that day's `close` and `sma200` |
 
 Percentages are decimals (0.0494 = 4.94%). Prices are rounded to 2 decimal
 places and distances to 6.
